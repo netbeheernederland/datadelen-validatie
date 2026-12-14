@@ -1,15 +1,68 @@
-= Datavalidatie (Datadelen)
+= Data validation (Datadelen)
 
-Dit is een referentie-implementatie van de validatiepipeline voor Datadelen. Het gebruik hiervan verzekert dat alle betrokken partijen met dezelfde stack werken, wat voorspelbaarheid biedt, samenwerking vergemakkelijkt en voorkomt dat iedere partij het probleem opnieuw moet oplossen.
+This is a reference implementation of the validation process for _Datadelen_. Its use will guarantee that all parties involved work with the same stack which improves predictability, makes collaboration easier and prevents each party from having to solve the same problem over and over again.
 
-Het staat partijen daarbij vrij om andere keuzes te maken, *zolang de data in RDF wordt uitgewisseld en wordt gevalideerd met SHACL*. Daarbij kan eventueel wel inspiratie worden opgedaan of lering worden getrokken uit deze referentie-implementatie.
+Parties are free not to use this solution and make their own technological choices, *as long as they do not deviate from the agreed upon standards, namely RDF for encoding the data and SHACL for validating it.* Those going that route might still find this reference implementation useful for inspiration.
 
-== Bevindingen
+== Process
+
+.Data exchange process
+image::process.png[]
+
+Roughly speaking, exchanging data involves the following steps:
+
+. *Encode* source data as an RDF dataset serialized using JSON-LD (out of scope)
+. <<validation,*Validate*>> the RDF dataset using SHACL
+. <<loading,*Load*>> the RDF dataset into the target RDF graph database
+. <<validation,*Validate*>> the consistency of the RDF graph database using SHACL
+. *Decode* RDF data for use in other database or systems (out of scope)
+
+NOTE: The *encode* and *decode* steps are outside the scope of this reference implementation, so only
+*RDF loading* and *SHACL validation* will be tackled.
+
+== Requirements
+
+[#loading]
+=== RDF loading
+
+Feature support:
+
+* JSON-LD syntax
+* Named graphs
+
+Performance:
+
+Local:: validating 10 million triples should take at most 10 minutes on an average developer laptop
+Production:: validating 10 million triples should take at most 10 minutes on an average developer laptop
+
+Questions:
+
+* Do we want disk-based persistence?
+
+[#validation]
+=== SHACL validation
+
+Feature support:
+
+* https://www.w3.org/TR/shacl/#core-components[Core Constraint Components]
+* https://www.w3.org/TR/shacl/#sparql-constraints[SPARQL-based Constraints]
+* OWL imports
+* Basic reasoning (RDFS)
+* Advanced reasoning (RDFS-Plus or OWL-RL)
+
+Performance:
+
+Local:: validating 10 million triples should take at most 10 minutes on an average developer laptop
+Production:: validating 10 million triples should take at most 10 minutes on an average developer laptop
+
+=== Candidate solutions
+
+In the matrix below you'll find each candidate solution represented by a row, where each column denotes one of the requirements.
 
 SHACL:
 
 |===
-| | https://www.w3.org/TR/shacl/#core-components[Core Constraint Components] | https://www.w3.org/TR/shacl/#sparql-constraints[SPARQL-based Constraints] | OWL imports | Inferencing | Performance | Maturity
+| | Core Constaint Components | SPARQL-based Constraints | OWL imports | Inferencing | Performance | Maturity | Persistence and storage [in-mem vs disk and persistent vs volatile]
 
 | https://github.com/RDFLib/pySHACL[pyshacl]
 | 🟢
@@ -24,7 +77,6 @@ SHACL:
 | 🟡 (WIP, see: https://github.com/rudof-project/rudof/issues/671[#671])
 | 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
 | 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
-| 🔴
-| 🔴
+.2+| 🔴
 
 |===
