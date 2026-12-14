@@ -60,33 +60,87 @@ Production:: 10 million triples < 10 minutes
 In the matrix below you'll find each candidate solution represented by a row, where each column denotes one of the requirements.
 
 |===
-^|Prefix the `{vbar}` with `{caret}` to center content horizontally
-<|Prefix the `{vbar}` with `<` to align the content to the left horizontally
->|Prefix the `{vbar}` with `>` to align the content to the right horizontally
-
-.^|Prefix the `{vbar}` with a `.` and `{caret}` to center the content in the cell vertically
-.<|Prefix the `{vbar}` with a `.` and `<` to align the content to the top of the cell
-.>|Prefix the `{vbar}` with a `.` and `>` to align the content to the bottom of the cell
-
-3+^.^|This content spans three columns (`3{plus}`) and is centered horizontally (`{caret}`) and vertically (`.{caret}`) within the cell.
-|===
-
-|===
-| | Core Constaint Components | SPARQL-based Constraints | OWL imports | Inferencing | Performance | Maturity | Persistence and storage [in-mem vs disk and persistent vs volatile]
+| | JSON-LD | Named graphs | Persistent storage | Loading performance | SHACL Core Constaint Components | SHACL SPARQL-based Constraints | OWL imports | Reasoning | Validation performance | Maturity | FOSS
 
 | https://github.com/RDFLib/pySHACL[pyshacl]
+| 🟢
+| n/a
+| n/a
+| 🔴
 | 🟢
 | 🟢
 | 🟢
 | 🟢 (RDFS, OWL-RL)
 | 🔴
 | 🟢
+| 🟢
 
 | https://github.com/rudof-project/rudof[rudof]
+| 🟢
+| n/a
+| n/a
+| 🟢
 | 🟢
 | 🟡 (WIP, see: https://github.com/rudof-project/rudof/issues/671[#671])
 | 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
 | 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
-.2+| 🔴
+| ?
+| 🟢
+| 🔴
+| 🟢
 
+| RDF4j
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🔴 (?)
+| 🟡 (RDFS `subClassOf`)
+| 🟢
+| 🟢
+| 🟢
+
+| GraphDB
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢 (RDFS, RDFS-Plus, OWL-RL and more)
+| 🟢
+| 🟢
+| 🔴
+
+| Apache Jena
+| 🟢
+| 🟢
+| 🟢 (optional)
+| 🟢
+| 🟢
+| 🟢
+| 🟢
+| 🟢 (RDFS, OWL Mini \[https://jena.apache.org/documentation/inference/#overview[details]])
+| 🟢
+| 🟢
+| 🟢
+
+| Oxigraph
+| 🟢
+| 🟢
+| 🟢 (optional)
+| 🟢
+| n/a
+| n/a
+| ?
+| 🟢 (RDFS, RDFS-Plus, OWL-RL and more)
+| n/a
+| 🔴
+| 🟢
+
+| | JSON-LD | Named graphs | Persistent storage | Loading performance | SHACL Core Constaint Components | SHACL SPARQL-based Constraints | OWL imports | Reasoning | Validation performance | Maturity | FOSS
 |===
