@@ -1,0 +1,30 @@
+= Datavalidatie (Datadelen)
+
+Dit is een referentie-implementatie van de validatiepipeline voor Datadelen. Het gebruik hiervan verzekert dat alle betrokken partijen met dezelfde stack werken, wat voorspelbaarheid biedt, samenwerking vergemakkelijkt en voorkomt dat iedere partij het probleem opnieuw moet oplossen.
+
+Het staat partijen daarbij vrij om andere keuzes te maken, *zolang de data in RDF wordt uitgewisseld en wordt gevalideerd met SHACL*. Daarbij kan eventueel wel inspiratie worden opgedaan of lering worden getrokken uit deze referentie-implementatie.
+
+== Bevindingen
+
+SHACL:
+
+|===
+| | https://www.w3.org/TR/shacl/#core-components[Core Constraint Components] | https://www.w3.org/TR/shacl/#sparql-constraints[SPARQL-based Constraints] | OWL imports | Inferencing | Performance | Maturity
+
+| https://github.com/RDFLib/pySHACL[pyshacl]
+| 🟢
+| 🟢
+| 🟢
+| 🟢 (RDFS, OWL-RL)
+| 🔴
+| 🟢
+
+| https://github.com/rudof-project/rudof[rudof]
+| 🟢
+| 🟡 (WIP, see: https://github.com/rudof-project/rudof/issues/671[#671])
+| 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
+| 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
+| 🔴
+| 🔴
+
+|===
