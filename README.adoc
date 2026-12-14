@@ -114,8 +114,6 @@ In the matrix below you'll find each candidate solution represented by a row, wh
 | 🟢
 | 🔴
 
-| | JSON-LD | Named graphs | Persistent storage | Loading performance | SHACL Core Constaint Components | SHACL SPARQL-based Constraints | OWL imports | Reasoning | Validation performance | Maturity | FOSS
-
 | Apache Jena
 | 🟢
 | 🟢
