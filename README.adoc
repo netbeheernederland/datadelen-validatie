@@ -25,24 +25,24 @@ NOTE: The *encode* and *decode* steps are outside the scope of this reference im
 [#loading]
 === RDF loading
 
-Feature support:
+==== Feature support
 
 * JSON-LD syntax
 * Named graphs
 
-Performance:
+==== Performance
 
-Local:: validating 10 million triples should take at most 10 minutes on an average developer laptop
-Production:: validating 10 million triples should take at most 10 minutes on an average developer laptop
+Local development:: 10 million triples < 10 minutes
+Production:: 10 million triples < 10 minutes
 
-Questions:
+===== Questions
 
 * Do we want disk-based persistence?
 
 [#validation]
 === SHACL validation
 
-Feature support:
+==== Feature support
 
 * https://www.w3.org/TR/shacl/#core-components[Core Constraint Components]
 * https://www.w3.org/TR/shacl/#sparql-constraints[SPARQL-based Constraints]
@@ -50,16 +50,26 @@ Feature support:
 * Basic reasoning (RDFS)
 * Advanced reasoning (RDFS-Plus or OWL-RL)
 
-Performance:
+==== Performance
 
-Local:: validating 10 million triples should take at most 10 minutes on an average developer laptop
-Production:: validating 10 million triples should take at most 10 minutes on an average developer laptop
+Local development:: 10 million triples < 10 minutes
+Production:: 10 million triples < 10 minutes
 
 === Candidate solutions
 
 In the matrix below you'll find each candidate solution represented by a row, where each column denotes one of the requirements.
 
-SHACL:
+|===
+^|Prefix the `{vbar}` with `{caret}` to center content horizontally
+<|Prefix the `{vbar}` with `<` to align the content to the left horizontally
+>|Prefix the `{vbar}` with `>` to align the content to the right horizontally
+
+.^|Prefix the `{vbar}` with a `.` and `{caret}` to center the content in the cell vertically
+.<|Prefix the `{vbar}` with a `.` and `<` to align the content to the top of the cell
+.>|Prefix the `{vbar}` with a `.` and `>` to align the content to the bottom of the cell
+
+3+^.^|This content spans three columns (`3{plus}`) and is centered horizontally (`{caret}`) and vertically (`.{caret}`) within the cell.
+|===
 
 |===
 | | Core Constaint Components | SPARQL-based Constraints | OWL imports | Inferencing | Performance | Maturity | Persistence and storage [in-mem vs disk and persistent vs volatile]
