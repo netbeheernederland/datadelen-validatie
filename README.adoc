@@ -85,12 +85,10 @@ In the matrix below you'll find each candidate solution represented by a row, wh
 | 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
 | 🔴 (see: https://github.com/rudof-project/rudof/issues/94[#94])
 | ?
-| 🟢
 | 🔴
 | 🟢
 
 | RDF4j
-| 🟢
 | 🟢
 | 🟢
 | 🟢
@@ -116,6 +114,8 @@ In the matrix below you'll find each candidate solution represented by a row, wh
 | 🟢
 | 🔴
 
+| | JSON-LD | Named graphs | Persistent storage | Loading performance | SHACL Core Constaint Components | SHACL SPARQL-based Constraints | OWL imports | Reasoning | Validation performance | Maturity | FOSS
+
 | Apache Jena
 | 🟢
 | 🟢
@@ -137,10 +137,9 @@ In the matrix below you'll find each candidate solution represented by a row, wh
 | n/a
 | n/a
 | ?
-| 🟢 (RDFS, RDFS-Plus, OWL-RL and more)
+| ?
 | n/a
 | 🔴
 | 🟢
 
-| | JSON-LD | Named graphs | Persistent storage | Loading performance | SHACL Core Constaint Components | SHACL SPARQL-based Constraints | OWL imports | Reasoning | Validation performance | Maturity | FOSS
 |===
